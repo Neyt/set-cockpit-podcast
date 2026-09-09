@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set Cockpit — Podcast Room Quito</title>
+<meta name="description" content="Pliego y solicitud de cotizacion: set de cabina tipo nave para estudio de podcast en Quito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Saira:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#101316; --panel:#171C21; --panel2:#1E242B; --line:#2C343C; --line-soft:#222932;
+  --text:#E6EAEC; --muted:#909AA2; --dim:#6B747C;
+  --amber:#FF9E2C; --cyan:#56D6DE; --red:#E5484D;
+  --display:"Saira Condensed",Impact,"Arial Narrow",sans-serif;
+  --body:"Saira",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+p{max-width:64ch;margin:0 0 14px}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+h2{font-family:var(--display);text-transform:uppercase;font-weight:700;font-size:clamp(23px,3.4vw,31px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--display);text-transform:uppercase;font-weight:600;font-size:17px;letter-spacing:.03em;margin:36px 0 10px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 24px;max-width:60ch}
+
+.masthead{background:linear-gradient(180deg,#0B0E11,#131820);border-bottom:1px solid var(--line)}
+.masthead .wrap{padding:28px 22px 24px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tag i{width:6px;height:6px;background:var(--amber);border-radius:50%;box-shadow:0 0 8px var(--amber)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5.4vw,50px);line-height:1.02;margin:11px 0 8px;text-transform:uppercase;text-wrap:balance}
+h1 em{font-style:normal;color:var(--amber)}
+.lede{color:var(--muted);font-size:17px;max-width:56ch;margin:0}
+
+.tabbar{position:sticky;top:0;z-index:20;background:rgba(11,14,17,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabbar .wrap{display:flex;overflow-x:auto;padding:0 22px;scrollbar-width:none}
+.tabbar .wrap::-webkit-scrollbar{display:none}
+.tabbar button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:15px 16px;cursor:pointer;white-space:nowrap}
+.tabbar button:first-child{padding-left:0}
+.tabbar button:hover{color:var(--text)}
+.tabbar button[aria-selected="true"]{color:var(--amber);border-bottom-color:var(--amber)}
+.tabbar button b{color:var(--dim);font-weight:500;margin-right:7px}
+.tabbar button[aria-selected="true"] b{color:var(--amber)}
+.panel{padding:34px 0 60px}
+
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs div{background:#12171C;padding:13px 15px}
+.specs dt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 3px}
+.specs dd{margin:0;font-family:var(--display);font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.specs dd small{font-family:var(--body);font-size:12px;font-weight:400;color:var(--muted)}
+
+.hero-img{display:block;width:100%;border:1px solid var(--line);margin:0 0 10px}
+.cap{font-family:var(--mono);font-size:11.5px;color:var(--dim);line-height:1.55;margin:0 0 26px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 12px}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);background:#0C1014}
+.gallery figcaption{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:7px;line-height:1.5}
+.gallery.pieces{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+.gallery.pieces img{aspect-ratio:1/1;object-fit:contain;background:#22262A}
+.strip{display:block;width:100%;border:1px solid var(--line);background:#0C1014;margin:0 0 10px}
+
+.viewer{border:1px solid var(--line);background:#0C1014;position:relative;margin:0 0 10px}
+#stage{display:block;width:100%;height:430px;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+.vbtns{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
+.vbtns button{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(18,23,28,.9);color:var(--muted);border:1px solid var(--line);padding:7px 11px;cursor:pointer}
+.vbtns button:hover,.vbtns button[data-on="1"]{color:var(--amber);border-color:var(--amber)}
+.vhint{position:absolute;right:12px;top:12px;font-family:var(--mono);font-size:10.5px;color:var(--dim);background:rgba(12,16,20,.8);padding:5px 9px;border:1px solid var(--line-soft)}
+
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 13px;background:var(--panel2);border-bottom:1px solid var(--line);white-space:nowrap;font-weight:500}
+td{padding:10px 13px;border-bottom:1px solid var(--line-soft);vertical-align:top;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.id{font-family:var(--mono);color:var(--amber);font-size:13px;white-space:nowrap}
+td.fill{background:repeating-linear-gradient(45deg,#1A2027,#1A2027 6px,#161B21 6px,#161B21 12px);min-width:100px}
+td a.dl{font-family:var(--mono);font-size:12.5px;text-decoration:none;border-bottom:1px solid rgba(86,214,222,.4)}
+
+.rules{list-style:none;padding:0;margin:18px 0 0;counter-reset:r;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.rules li{counter-increment:r;background:var(--panel);padding:15px 18px 15px 56px;position:relative}
+.rules li::before{content:counter(r,decimal-leading-zero);position:absolute;left:18px;top:15px;font-family:var(--mono);font-size:12px;color:var(--amber)}
+.rules b{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font-size:16px;display:block;margin-bottom:1px}
+.rules span{color:var(--muted);font-size:14.5px}
+
+.scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0}
+.scope article{background:var(--panel);padding:16px}
+.scope h4{margin:0 0 4px;font-family:var(--display);text-transform:uppercase;font-size:16px;letter-spacing:.03em;font-weight:600}
+.scope .k{font-family:var(--mono);font-size:10.5px;color:var(--amber);letter-spacing:.14em;display:block;margin-bottom:6px}
+.scope p{margin:0;font-size:13.5px;color:var(--muted);max-width:none}
+
+.note{border-left:3px solid var(--red);background:#1A1416;padding:14px 17px;margin:20px 0;font-size:14.5px}
+.note strong{color:var(--red);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:5px}
+.note.ok{border-left-color:var(--cyan);background:#101A1C}
+.note.ok strong{color:var(--cyan)}
+.note p{max-width:none;margin:0}
+
+ul.plain{padding-left:18px;color:var(--muted);font-size:15px;max-width:64ch;margin:0 0 14px}
+ul.plain li{margin-bottom:6px}
+ul.plain strong{color:var(--text)}
+
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+.cta a{font-family:var(--mono);font-size:13px;letter-spacing:.05em;text-decoration:none;padding:13px 20px;border:1px solid var(--line)}
+.cta a.primary{background:var(--amber);color:#14100A;border-color:var(--amber);font-weight:600}
+.cta a.ghost{color:var(--text)}
+.cta a:hover{filter:brightness(1.12)}
+.meta{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:26px;line-height:1.8;border-top:1px solid var(--line-soft);padding-top:20px}
+@media print{
+  body{background:#fff;color:#000}
+  .masthead{background:#fff}.tabbar{display:none}
+  .panel[hidden]{display:block!important}
+  .specs div,td,th,.scope article,.rules li{background:#fff!important;color:#000}
+  h1 em,.tag,td.id,.scope .k,.rules li::before{color:#000}
+  .viewer{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="tag"><i></i> Solicitud de cotización · RFQ-2026-01 · Quito</div>
+    <h1>Set de cabina <em>tipo nave</em><br>para sala de podcast</h1>
+    <p class="lede">Escenografía modular y desmontable para un estudio en La Pradera. Buscamos taller en Quito.</p>
+  </div>
+  <div class="wrap" style="padding-top:20px">
+    <dl class="specs">
+      <div><dt>Planta</dt><dd>3,50 × 3,10 <small>m</small></dd></div>
+      <div><dt>Altura</dt><dd>2,05 <small>m</small></dd></div>
+      <div><dt>A revestir</dt><dd>24,5 <small>m²</small></dd></div>
+      <div><dt>Módulos</dt><dd>13 <small>+ 3 consolas</small></dd></div>
+      <div><dt>Cierre</dt><dd>19 SEP</dd></div>
+      <div><dt>Entrega</dt><dd>31 OCT</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Secciones">
+  <div class="wrap" role="tablist">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><b>01</b>Fotos</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false"><b>02</b>El set</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false"><b>03</b>Construcción</button>
+    <button role="tab" id="t4" aria-controls="p4" aria-selected="false"><b>04</b>Archivos</button>
+    <button role="tab" id="t5" aria-controls="p5" aria-selected="false"><b>05</b>Cotizar</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 01 FOTOS -->
+<div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+  <img class="hero-img" src="01-cockpit-referencia.jpg" alt="Interior de cabina de nave con paneles de instrumentos retroiluminados, ventanal frontal horizontal y dos asientos.">
+  <p class="cap">EL OBJETIVO. Imagen de referencia del <em>look</em>, no plano. Lo que se replica: paneles retroiluminados, cornisas LED de color, ventanal horizontal y consolas laterales inclinadas.</p>
+
+  <h3>Las piezas, una por una</h3>
+  <p class="sub">Modelos de concepto generados a partir de la imagen objetivo. Muestran la forma y el nivel de detalle que buscamos, pieza por pieza.</p>
+  <div class="gallery pieces">
+    <figure><img src="p03-consola-frontal.jpg" alt="Consola frontal con ventanal horizontal y seis pantallas."><figcaption><b>Consola frontal.</b> Ventanal + fila de pantallas y botoneras. 3,50 m de ancho.</figcaption></figure>
+    <figure><img src="p02-panel-lateral.jpg" alt="Panel de pared lateral con cornisas LED rojas y verdes."><figcaption><b>Panel de pared lateral.</b> Cornisas LED rojas y verdes, cajas de instrumentos hundidas.</figcaption></figure>
+    <figure><img src="p04-consola-curva.jpg" alt="Consola lateral curva con botoneras y tira LED roja."><figcaption><b>Consola lateral.</b> La curva se resuelve plana con canto biselado, no termoformada.</figcaption></figure>
+    <figure><img src="p05-panel-esquina.jpg" alt="Panel de esquina con pantallas y tira LED verde."><figcaption><b>Panel de esquina.</b> Transición entre pared lateral y frontal.</figcaption></figure>
+    <figure><img src="p01-escotilla.jpg" alt="Escotilla circular con panel de interruptores al costado."><figcaption><b>Escotilla trasera.</b> Elemento decorativo; la rueda no gira.</figcaption></figure>
+  </div>
+  <img class="strip" src="p00-piezas-strip.jpg" alt="Tira de miniaturas con las ocho piezas del set: piso, pared trasera, asiento, escotilla, consolas y paneles.">
+  <p class="cap">Las ocho piezas del concepto. <strong>Son mallas generadas con IA: sirven para ver la forma, no para fabricar.</strong> No tienen cotas, ni espesores, ni herrajes. Las medidas que mandan están en la pestaña 02.</p>
+
+  <h3>Lenguaje constructivo de referencia</h3>
+  <div class="gallery">
+    <figure><img src="02-ref-estudio-led.jpg" alt="Set de estudio con repisas, LED azul y escritorio."><figcaption>Carpintería plana + tiras LED. Este es el nivel de complejidad que buscamos.</figcaption></figure>
+    <figure><img src="03-ref-costillas-led.jpg" alt="Túnel de costillas de madera con LED."><figcaption>Costillas de plywood con LED entre ellas: la técnica sirve, la bóveda completa no cabe.</figcaption></figure>
+    <figure><img src="04-ref-costillas-obra.jpg" alt="Estructura de costillas de plywood en construcción."><figcaption>La misma técnica en obra. Todo sale de corte CNC en plancha.</figcaption></figure>
+  </div>
+
+  <h3>Qué vamos a construir</h3>
+  <p>Una cabina de nave donde se graba un podcast: dos personas sentadas frente a frente, cámaras fuera del set. Es una <strong>U abierta hacia la cámara</strong> — pared frontal con ventanal, dos paredes laterales de instrumentos y una visera de cielo. No es una caja cerrada y no lleva cuarta pared.</p>
+  <p>El estudio es multipropósito: el set se monta, se graba una temporada y se desmonta. Por eso <strong>todo va empernado y numerado</strong>, nada clavado a la obra.</p>
+
+  <div class="note">
+    <strong>Las dos restricciones que mandan</strong>
+    <p><strong>1. La puerta.</strong> Ninguna pieza puede superar 0,85 × 2,00 m o no entra al cuarto. <strong>2. El peso.</strong> Ningún módulo por encima de 25 kg: una sola persona tiene que poder montarlo. Madera maciza y estructura metálica pesada quedan descartadas.</p>
+  </div>
+</div>
+
+<!-- 02 EL SET -->
+<div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+  <h2>El set en 3D</h2>
+  <p class="sub">Modelo a escala. Arrastra para girar, rueda para acercar. Las figuras son personas de 1,75 m sentadas, para escala.</p>
+  <div class="viewer">
+    <canvas id="stage"></canvas>
+    <div class="vhint">arrastra para girar</div>
+    <div class="vbtns">
+      <button data-view="iso" data-on="1">Isométrica</button>
+      <button data-view="plan">Planta</button>
+      <button data-view="front">Frontal</button>
+      <button data-view="cam">Vista cámara</button>
+    </div>
+  </div>
+  <p class="cap">Volumetría según las medidas de abajo. El detalle de instrumentos no está modelado: se resuelve con los 16 módulos de la pestaña 03.</p>
+
+  <div class="note">
+    <strong>Aviso sobre las medidas</strong>
+    <p>Estas medidas son <strong>preliminares</strong>. Salen de un levantamiento previo del cuarto y de un plano marcado "no constructivo", no de un replanteo en obra. Cotiza sobre ellas, pero <strong>verifícalas en sitio antes de cortar</strong>: la visita al cuarto es parte del proceso y se coordina antes de adjudicar. Si al medir encuentras diferencias, avísanos — ajustamos el diseño, no el precio.</p>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Elemento</th><th class="n">Ancho</th><th class="n">Alto / fondo</th><th>Despiece</th></tr></thead>
+      <tbody>
+        <tr><td>Pared frontal (ventanal)</td><td class="n">3,50 m</td><td class="n">2,05 m</td><td>5 bastidores de 0,70 m</td></tr>
+        <tr><td>Paredes laterales (×2)</td><td class="n">3,10 m</td><td class="n">2,05 m</td><td>4 bastidores de 0,775 m c/u</td></tr>
+        <tr><td>Visera de cielo</td><td class="n">3,50 m</td><td class="n">1,20 m fondo</td><td>Colgada a 2,00 m</td></tr>
+        <tr><td>Vano del ventanal</td><td class="n">2,40 m</td><td class="n">0,75 m</td><td>Borde inferior a 1,05 m</td></tr>
+        <tr><td>Consolas laterales (×2)</td><td class="n">3,10 m</td><td class="n">0,55 m fondo</td><td>Tablero a 0,75 m, inclinado 15°</td></tr>
+        <tr><td>Consola central</td><td class="n">0,90 m</td><td class="n">0,60 m fondo</td><td>Entre los dos asientos</td></tr>
+        <tr><td>Módulo de instrumentos</td><td class="n">0,60 m</td><td class="n">0,40 m</td><td><strong>16 unidades idénticas</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>El cuarto donde va</h3>
+  <img class="hero-img" src="05-plano-cuarto.jpg" alt="Planta y axonometría del cuarto de podcast con el área útil de set marcada.">
+  <p class="cap">Plano de organización espacial, abril 2026. Marcado "planos no constructivos": sirve para ubicar, no para fabricar.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Parámetro</th><th class="n">Valor</th><th>Consecuencia</th></tr></thead>
+      <tbody>
+        <tr><td>Cuarto</td><td class="n">5,18 × 5,00 m</td><td>El set va al centro; queda circulación para cámara y luces.</td></tr>
+        <tr><td>Altura libre a losa</td><td class="n">2,30 m</td><td>Paneles a 2,05 m. Los 25 cm de arriba son de la parrilla de luces.</td></tr>
+        <tr><td>Puerta de acceso</td><td class="n">0,90 × 2,05 m</td><td>Todo entra por módulos. Nada armado.</td></tr>
+        <tr><td>Acabado existente</td><td>Negro mate</td><td>Paredes, techo y piso ya pintados. No hay que tratarlos.</td></tr>
+        <tr><td>Riel de cortinas</td><td>Perimetral</td><td>El set no cuelga de él ni lo bloquea.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 03 CONSTRUCCIÓN -->
+<div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+  <h2>Cómo queremos que se construya</h2>
+  <p class="sub">Seis decisiones ya tomadas. Bajan el costo sin perder el resultado en cámara.</p>
+  <ol class="rules">
+    <li><b>Bastidores, no muros</b><span>Marco de madera de 4 × 4 cm + piel de triplex o MDF de 4 mm. Escenografía teatral de siempre: liviana, barata y desmontable.</span></li>
+    <li><b>Cero termoformado, cero moldes</b><span>Cada pieza termoformada exige un molde. En cámara, un panel plano con canto biselado se lee igual que uno curvo. Las curvas se hacen con MDF flexible de 3 mm sobre costillas, solo donde haga falta.</span></li>
+    <li><b>Un módulo repetido 16 veces</b><span>Todos los paneles de instrumentos salen de la misma matriz de 600 × 400 mm en una sola corrida de CNC. La variedad se logra rotándolos y cambiando el gráfico, no el corte.</span></li>
+    <li><b>Retroiluminación en sándwich</b><span>Cara de MDF de 3 mm con las aberturas cortadas → difusor de acrílico opal de 2–3 mm detrás → tira LED dentro del cajón. El acrílico va solo en las aberturas, nunca como revestimiento.</span></li>
+    <li><b>Gráficos impresos y pantallas falsas</b><span>Botones y escalas van impresos (UV directo o vinilo translúcido). Solo 2 pantallas reales; el resto son gráficos con LED detrás.</span></li>
+    <li><b>Todo empernado y numerado</b><span>Pernos M8 con insertos y platinas. Objetivo: desmontar el set completo en menos de 3 horas con 2 personas.</span></li>
+  </ol>
+
+  <h3>Materiales de referencia</h3>
+  <p class="sub">Cantidades estimadas por nosotros, sin desperdicio. Ajústalas si tu despiece difiere, y dinos por qué.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Ítem</th><th>Material</th><th>Unidad</th><th class="n">Cant.</th></tr></thead>
+      <tbody>
+        <tr><td class="id">M-01</td><td>Madera cepillada 4 × 4 cm × 2,40 m</td><td>unidad</td><td class="n">33</td></tr>
+        <tr><td class="id">M-02</td><td>Triplex 4 mm, 1,22 × 2,44 m</td><td>plancha</td><td class="n">10</td></tr>
+        <tr><td class="id">M-03</td><td>MDF crudo 3–4 mm (corte CNC)</td><td>plancha</td><td class="n">6</td></tr>
+        <tr><td class="id">M-04</td><td>MDF 6 y 9 mm (relieves)</td><td>plancha</td><td class="n">2</td></tr>
+        <tr><td class="id">M-05</td><td>Acrílico opal o cristal 3 mm (difusores)</td><td>plancha</td><td class="n">2</td></tr>
+        <tr><td class="id">M-06</td><td>Impresión UV sobre rígido o vinilo translúcido</td><td>m²</td><td class="n">7</td></tr>
+        <tr><td class="id">M-07</td><td>Tira LED 12 V, 60 LED/m, blanco cálido</td><td>rollo 5 m</td><td class="n">5</td></tr>
+        <tr><td class="id">M-08</td><td>Tira LED RGB direccionable + controlador</td><td>rollo 5 m</td><td class="n">3</td></tr>
+        <tr><td class="id">M-09</td><td>Fuente 12 V / 5 A + cableado</td><td>global</td><td class="n">3</td></tr>
+        <tr><td class="id">M-10</td><td>Laca mate negra y gris grafito + sellador</td><td>galón</td><td class="n">4</td></tr>
+        <tr><td class="id">M-11</td><td>Aerosol metalizado (pátina)</td><td>unidad</td><td class="n">6</td></tr>
+        <tr><td class="id">M-12</td><td>Pernos M8, insertos, platinas, cola</td><td>global</td><td class="n">1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note ok">
+    <strong>Si tienes una forma mejor</strong>
+    <p>Si tu taller logra el mismo resultado en cámara más barato o más rápido, indícalo como <em>alternativa</em> junto a la cotización base. Cotizamos las dos.</p>
+  </div>
+</div>
+
+<!-- 04 ARCHIVOS -->
+<div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+  <h2>Archivos</h2>
+  <p class="sub">Todo lo que existe hoy del proyecto. Descárgalo y úsalo para cotizar.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Archivo</th><th>Qué es</th><th>Formato</th><th>Descargar</th></tr></thead>
+      <tbody>
+        <tr><td class="id">REF-01</td><td>Imagen objetivo del interior de la cabina</td><td>JPG</td><td><a class="dl" href="01-cockpit-referencia.jpg" download>Descargar</a></td></tr>
+        <tr><td class="id">REF-02</td><td>Referencia de estudio con LED y carpintería plana</td><td>JPG</td><td><a class="dl" href="02-ref-estudio-led.jpg" download>Descargar</a></td></tr>
+        <tr><td class="id">REF-03</td><td>Referencia de costillas CNC con LED, terminada</td><td>JPG</td><td><a class="dl" href="03-ref-costillas-led.jpg" download>Descargar</a></td></tr>
+        <tr><td class="id">REF-04</td><td>La misma técnica en obra</td><td>JPG</td><td><a class="dl" href="04-ref-costillas-obra.jpg" download>Descargar</a></td></tr>
+        <tr><td class="id">PLN-01</td><td>Planta y axonometría del cuarto, área útil de set</td><td>JPG</td><td><a class="dl" href="05-plano-cuarto.jpg" download>Descargar</a></td></tr>
+        <tr><td class="id">PLN-02</td><td>Concepto por capas del estudio (contexto)</td><td>JPG</td><td><a class="dl" href="06-plano-capas.jpg" download>Descargar</a></td></tr>
+        <tr><td class="id">REN-01</td><td>Render de la consola frontal</td><td>JPG</td><td><a class="dl" href="p03-consola-frontal.jpg" download>Descargar</a></td></tr>
+        <tr><td class="id">REN-02</td><td>Render del panel de pared lateral</td><td>JPG</td><td><a class="dl" href="p02-panel-lateral.jpg" download>Descargar</a></td></tr>
+        <tr><td class="id">REN-03</td><td>Render de la consola lateral curva</td><td>JPG</td><td><a class="dl" href="p04-consola-curva.jpg" download>Descargar</a></td></tr>
+        <tr><td class="id">REN-04</td><td>Render del panel de esquina</td><td>JPG</td><td><a class="dl" href="p05-panel-esquina.jpg" download>Descargar</a></td></tr>
+        <tr><td class="id">REN-05</td><td>Render de la escotilla trasera</td><td>JPG</td><td><a class="dl" href="p01-escotilla.jpg" download>Descargar</a></td></tr>
+        <tr><td class="id">3D-01</td><td>Carpeta completa: modelos 3D de las 8 piezas (STL y GLB, 90–95 MB c/u) y archivos fuente</td><td>Google Drive</td><td><a class="dl" href="https://drive.google.com/drive/folders/11cWKklXLcX8MD-sEtGlw6Xtk5EKDFg37" target="_blank" rel="noopener">Abrir carpeta</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <strong>Léelo antes de usar estos archivos</strong>
+    <p><strong>Ninguno es un plano de fabricación.</strong> Los PLN están marcados "planos no constructivos" y no acotan altura. Los modelos 3D fueron generados con IA a partir de imágenes: sirven para ver la forma, pero <strong>no tienen cotas, ni espesores de material, ni herrajes, ni despiece</strong>. Las medidas de la pestaña 02 son las que mandan, y son preliminares hasta el replanteo en obra. Si tu cotización necesita planos acotados, dilo: los levantamos antes de firmar.</p>
+  </div>
+
+  <p>Si necesitas los STL, el archivo editable de algún plano, o fotos adicionales del cuarto, pídelos por correo o WhatsApp y los mandamos el mismo día.</p>
+</div>
+
+<!-- 05 COTIZAR -->
+<div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+  <h2>Cotizar</h2>
+  <p class="sub">Puedes tomar el paquete completo o solo tu especialidad.</p>
+  <div class="scope">
+    <article><span class="k">A</span><h4>Carpintería</h4><p>Bastidores, consolas, visera y herrajes.</p></article>
+    <article><span class="k">B</span><h4>Corte CNC</h4><p>16 módulos, aberturas y relieves en MDF.</p></article>
+    <article><span class="k">C</span><h4>Gráfica</h4><p>Impresión UV o vinilo translúcido, y aplicación.</p></article>
+    <article><span class="k">D</span><h4>LED</h4><p>Tiras, difusores, fuentes y un punto de conexión.</p></article>
+    <article><span class="k">E</span><h4>Pintura</h4><p>Laca mate y pátina en aristas y relieves.</p></article>
+    <article><span class="k">F</span><h4>Montaje</h4><p>Traslado a La Pradera, montaje y ajustes.</p></article>
+  </div>
+
+  <h3>Llena una fila por paquete</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Paquete</th><th class="n">Materiales</th><th class="n">Mano de obra</th><th class="n">Subtotal</th><th class="n">Días</th></tr></thead>
+      <tbody>
+        <tr><td class="id">A · Carpintería</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td class="id">B · Corte CNC</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td class="id">C · Gráfica</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td class="id">D · LED</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td class="id">E · Pintura</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+        <tr><td class="id">F · Montaje</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Y contesta tres cosas</h3>
+  <ul class="plain">
+    <li><strong>Cuántos días calendario</strong> desde el anticipo, con el montaje ya terminado en sitio.</li>
+    <li><strong>Cómo se paga</strong>: qué anticipo necesitas y contra qué hitos el resto.</li>
+    <li><strong>Qué queda fuera</strong> de tu precio, explícitamente.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Fechas</strong>
+    <p>Cotizaciones abiertas hasta el <strong>viernes 19 de septiembre de 2026</strong>. Comparamos tres talleres de Quito y adjudicamos la semana siguiente. El set debe estar montado y funcionando antes del <strong>31 de octubre de 2026</strong>.</p>
+  </div>
+
+  <h3>Contacto</h3>
+  <p>Si algo no está claro, escribe antes de cotizar. Respondemos el mismo día. La visita al cuarto en La Pradera se coordina con cita previa.</p>
+  <div class="cta">
+    <a class="primary" href="mailto:ney123456789@gmail.com?subject=Cotizaci%C3%B3n%20RFQ-2026-01%20Set%20Cockpit%20Podcast">Enviar cotización por correo</a>
+    <a class="ghost" href="https://wa.me/593981872561?text=Hola%2C%20escribo%20por%20la%20RFQ-2026-01%20del%20set%20de%20cabina%20para%20podcast">WhatsApp +593 98 187 2561</a>
+  </div>
+  <div class="meta">
+    RFQ-2026-01 · Set de cabina para sala de podcast<br>
+    Ney Torres · La Pradera, Quito, Ecuador<br>
+    Emitido 08.09.2026 · Cierre de cotizaciones 19.09.2026 · Medidas preliminares sujetas a replanteo
+  </div>
+</div>
+
+</main>
+
+<script src="three.min.js"></script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(id){
+    tabs.forEach(function(t){
+      var on=t.id===id;
+      t.setAttribute('aria-selected',on?'true':'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(id==='t2'&&window.__fit)window.__fit();
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){show(t.id)});
+    t.addEventListener('keydown',function(e){
+      var i=tabs.indexOf(t),n=null;
+      if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(n){n.focus();n.click()}
+    });
+  });
+})();
+
+(function(){
+  if(!window.THREE){
+    var v=document.querySelector('.viewer');
+    if(v)v.innerHTML='<p style="padding:40px 24px;color:#909AA2;font-family:monospace;font-size:13px;margin:0">El visor 3D no cargó. Las medidas están en la tabla de abajo.</p>';
+    return;
+  }
+  var cv=document.getElementById('stage');
+  var scene=new THREE.Scene(); scene.background=new THREE.Color(0x0C1014);
+  var cam=new THREE.PerspectiveCamera(38,16/9,0.1,100);
+  var rn=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+  rn.setPixelRatio(Math.min(devicePixelRatio,2));
+  scene.add(new THREE.AmbientLight(0xffffff,0.55));
+  var d1=new THREE.DirectionalLight(0xffffff,0.75); d1.position.set(4,7,5); scene.add(d1);
+  var d2=new THREE.DirectionalLight(0x88bbff,0.3); d2.position.set(-5,3,-4); scene.add(d2);
+
+  var MP=new THREE.MeshStandardMaterial({color:0x333B43,roughness:.9,metalness:.1});
+  var MC=new THREE.MeshStandardMaterial({color:0x2A3138,roughness:.8,metalness:.15});
+  var MA=new THREE.MeshStandardMaterial({color:0xFF9E2C,emissive:0xFF9E2C,emissiveIntensity:.45,roughness:.5});
+  var MW=new THREE.MeshBasicMaterial({color:0x1E6E78});
+  var MH=new THREE.MeshStandardMaterial({color:0x8C949B,roughness:.9});
+  var MS=new THREE.MeshStandardMaterial({color:0x20262C,roughness:.9});
+
+  var g=new THREE.Group(); scene.add(g);
+  function box(w,h,d,x,y,z,m){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);g.add(b);return b}
+
+  var W=3.50,D=3.10,H=2.05,T=.10;
+  var zF=-D/2, zB=D/2;
+  var winW=2.40,winH=.75,winY0=1.05;
+
+  box(W,winY0,T,0,winY0/2,zF,MP);
+  box(W,H-(winY0+winH),T,0,winY0+winH+(H-winY0-winH)/2,zF,MP);
+  var side=(W-winW)/2;
+  box(side,winH,T,-(winW/2+side/2),winY0+winH/2,zF,MP);
+  box(side,winH,T, (winW/2+side/2),winY0+winH/2,zF,MP);
+  box(winW,winH,.02,0,winY0+winH/2,zF-.06,MW);
+
+  box(T,H,D,-W/2+T/2,H/2,0,MP);
+  box(T,H,D, W/2-T/2,H/2,0,MP);
+  box(W,.08,1.20,0,2.00,zF+.60,MC);
+  box(W,.05,.05,0,1.95,zF+1.18,MA);
+  box(.05,.05,D,-W/2+T+.03,1.92,0,MA);
+  box(.05,.05,D, W/2-T-.03,1.92,0,MA);
+
+  [-1,1].forEach(function(s){
+    box(.55,.75,D-.20,s*(W/2-T-.30),.375,0,MC);
+    var top=new THREE.Mesh(new THREE.BoxGeometry(.58,.04,D-.20),MC);
+    top.position.set(s*(W/2-T-.30),.78,0); top.rotation.z=s*0.26; g.add(top);
+  });
+
+  var zSeat=zB-1.15;
+  box(.60,.75,1.10,0,.375,zSeat,MC);
+  box(.56,.03,1.04,0,.765,zSeat,MA);
+
+  [-1,1].forEach(function(s){
+    for(var r=0;r<2;r++)for(var c=0;c<4;c++){
+      var m=new THREE.Mesh(new THREE.BoxGeometry(.03,.40,.60),
+        new THREE.MeshStandardMaterial({color:0x3D444C,emissive:(r+c)%3===0?0xFF9E2C:0x2E6C72,emissiveIntensity:.5,roughness:.7}));
+      m.position.set(s*(W/2-T-.015),1.02+r*.46,-1.05+c*.72); g.add(m);
+    }
+  });
+  for(var c=0;c<4;c++){
+    var mm=new THREE.Mesh(new THREE.BoxGeometry(.55,.22,.03),
+      new THREE.MeshStandardMaterial({color:0x3D444C,emissive:0x2E6C72,emissiveIntensity:.5,roughness:.7}));
+    mm.position.set(-.95+c*.63,1.93,zF+.06); g.add(mm);
+  }
+
+  [-1,1].forEach(function(s){
+    var x=s*.78;
+    box(.52,.09,.52,x,.44,zSeat,MS);
+    box(.10,.60,.52,x+s*.24,.78,zSeat,MS);
+    box(.28,.60,.42,x-s*.04,.80,zSeat,MH);
+    var head=new THREE.Mesh(new THREE.SphereGeometry(.115,20,16),MH);
+    head.position.set(x-s*.04,1.22,zSeat); g.add(head);
+    box(.42,.13,.36,x-s*.20,.52,zSeat,MH);
+  });
+
+  var room=new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(5.18,2.30,5.00)),
+    new THREE.LineBasicMaterial({color:0x39424B}));
+  room.position.y=1.15; g.add(room);
+  var grid=new THREE.GridHelper(6,12,0x2C343C,0x1C2228); grid.position.y=0.002; scene.add(grid);
+
+  var views={iso:[5.0,3.4,5.6],plan:[0.01,8.2,0.6],front:[0,1.35,6.6],cam:[0,1.35,3.05]};
+  var tgt=new THREE.Vector3(0,1.0,0), sph={r:8.2,th:0.72,ph:1.05};
+  function setView(k){
+    var v=views[k],p=new THREE.Vector3(v[0],v[1],v[2]);
+    sph.r=p.length();
+    sph.ph=Math.acos(Math.min(1,Math.max(-1,p.y/sph.r)));
+    sph.th=Math.atan2(p.x,p.z); apply();
+  }
+  function apply(){
+    sph.ph=Math.max(.12,Math.min(Math.PI/2-.02,sph.ph));
+    sph.r=Math.max(2.2,Math.min(16,sph.r));
+    cam.position.set(sph.r*Math.sin(sph.ph)*Math.sin(sph.th),sph.r*Math.cos(sph.ph),sph.r*Math.sin(sph.ph)*Math.cos(sph.th));
+    cam.lookAt(tgt); rn.render(scene,cam);
+  }
+  function fit(){var w=cv.clientWidth||900,h=cv.clientHeight||430;rn.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();apply()}
+  window.__fit=fit;
+  var drag=false,lx=0,ly=0;
+  cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointerup',function(){drag=false});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;sph.th-=(e.clientX-lx)*.008;sph.ph-=(e.clientY-ly)*.006;lx=e.clientX;ly=e.clientY;apply()});
+  cv.addEventListener('wheel',function(e){e.preventDefault();sph.r*=e.deltaY>0?1.08:0.93;apply()},{passive:false});
+  document.querySelectorAll('.vbtns button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.vbtns button').forEach(function(x){x.removeAttribute('data-on')});
+      b.setAttribute('data-on','1'); setView(b.dataset.view);
+    });
+  });
+  addEventListener('resize',fit);
+  setView('iso'); fit();
+})();
+</script>
+</body>
+</html>
